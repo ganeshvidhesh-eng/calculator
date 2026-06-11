@@ -1,0 +1,344 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:#050816;
+    color:white;
+    overflow-x:hidden;
+}
+
+.background-glow{
+    position:fixed;
+    width:600px;
+    height:600px;
+    background:cyan;
+    filter:blur(250px);
+    opacity:0.15;
+    top:-200px;
+    left:-150px;
+    z-index:-1;
+}
+
+header{
+    text-align:center;
+    padding:30px;
+}
+
+header h1{
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+header p{
+    color:#9ca3af;
+    margin-bottom:15px;
+}
+
+#themeToggle{
+    border:none;
+    padding:12px 20px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.container{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    gap:30px;
+    flex-wrap:wrap;
+    padding:20px;
+}
+
+.calculator{
+    width:520px;
+    padding:25px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+    box-shadow:0 0 30px rgba(0,255,255,0.15);
+}
+
+#display{
+    width:100%;
+    height:90px;
+    border:none;
+    border-radius:18px;
+    background:#0f172a;
+    color:white;
+    font-size:2rem;
+    text-align:right;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+.buttons{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+
+.buttons button,
+.scientific button{
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.25s;
+}
+
+.buttons button{
+    height:70px;
+    font-size:22px;
+}
+
+.buttons button:hover,
+.scientific button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 0 15px rgba(0,255,255,0.3);
+}
+
+.operator{
+    background:#0891b2;
+    color:white;
+}
+
+.equal{
+    background:#16a34a;
+    color:white;
+}
+
+.save{
+    background:#7c3aed;
+    color:white;
+}
+
+.danger{
+    background:#dc2626;
+    color:white;
+}
+
+.scientific{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    margin-top:20px;
+}
+
+.scientific button{
+    height:60px;
+    font-size:18px;
+}
+
+.history-panel{
+    width:320px;
+    padding:20px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+}
+
+.history-panel h2{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+#historyList{
+    max-height:450px;
+    overflow-y:auto;
+}
+
+.history-item{
+    background:#0f172a;
+    padding:12px;
+    border-radius:12px;
+    margin-bottom:10px;
+    animation:slideIn .4s ease;
+}
+
+.clear-history{
+    width:100%;
+    margin-top:15px;
+    height:50px;
+    border:none;
+    border-radius:12px;
+    background:#dc2626;
+    color:white;
+    cursor:pointer;
+}
+
+.explanation-card{
+    width:90%;
+    max-width:900px;
+    margin:25px auto;
+    padding:25px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+}
+
+.explanation-card h2{
+    margin-bottom:10px;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#9ca3af;
+}
+
+@keyframes slideIn{
+    from{
+        opacity:0;
+        transform:translateX(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+@media(max-width:900px){
+
+    .calculator{
+        width:95%;
+    }
+
+    .history-panel{
+        width:95%;
+    }
+
+    header h1{
+        font-size:2.2rem;
+    }
+}.calculator{
+    animation: neonGlow 4s infinite alternate;
+}
+
+@keyframes neonGlow{
+
+    from{
+        box-shadow:
+        0 0 20px rgba(0,255,255,.2);
+    }
+
+    to{
+        box-shadow:
+        0 0 40px rgba(0,255,255,.6);
+    }
+
+}
+
+.result-glow{
+
+    animation:
+    resultFlash .5s ease;
+
+}
+
+@keyframes resultFlash{
+
+    0%{
+        box-shadow:none;
+    }
+
+    50%{
+        box-shadow:
+        0 0 30px cyan;
+    }
+
+    100%{
+        box-shadow:none;
+    }
+
+}
+.graph-card{
+
+    width:90%;
+    max-width:900px;
+
+    margin:30px auto;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    background:
+    rgba(255,255,255,.05);
+
+    backdrop-filter:blur(15px);
+
+}
+
+.graph-card h2{
+
+    margin-bottom:15px;
+
+}
+
+.graph-card input{
+
+    width:100%;
+
+    height:50px;
+
+    margin-bottom:15px;
+
+    padding:10px;
+
+    border:none;
+
+    border-radius:12px;
+
+}
+
+.graph-card button{
+
+    width:100%;
+
+    margin-bottom:20px;
+
+    height:50px;
+
+}
+
+#graphCanvas{
+
+    width:100%;
+
+    background:white;
+
+    border-radius:15px;
+
+}
+#loader {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: #0f172a;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  z-index: 9999;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #334155;
+  border-top: 5px solid #38bdf8;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 10px;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
