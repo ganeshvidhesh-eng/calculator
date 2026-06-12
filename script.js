@@ -1,90 +1,197 @@
-console.log("JS is working");
+const display = document.getElementById("display");
+const historyList = document.getElementById("historyList");
+const explanation = document.getElementById("explanation");
 
-// ---------------- LOADER ----------------
-window.addEventListener("load", () => {
-  setTimeout(() => {
-    const loader = document.getElementById("loader");
-    if (loader) loader.style.display = "none";
-  }, 1200);
-});
+let lastCalculation = "";
 
-// ---------------- DISPLAY FUNCTIONS ----------------
+// Calculator
 function append(value) {
-  document.getElementById("display").value += value;
+    display.value += value;
 }
 
 function clearDisplay() {
-  document.getElementById("display").value = "";
+    display.value = "";
 }
 
 function backspace() {
-  let display = document.getElementById("display");
-  display.value = display.value.slice(0, -1);
+    display.value = display.value.slice(0, -1);
 }
 
 function calculate() {
-  try {
-    let display = document.getElementById("display");
-    display.value = eval(display.value);
-  } catch {
-    document.getElementById("display").value = "Error";
-  }
+    try {
+        const expression = display.value;
+        const result = eval(expression);
+
+        display.value = result;
+
+        lastCalculation = `${expression} = ${result}`;
+
+        explanation.innerHTML =
+            `📘 Calculation<br><br>${expression}<br><br>✅ Result = ${result}`;
+
+    } catch {
+        display.value = "Error";
+        explanation.innerHTML = "❌ Invalid Expression";
+    }
 }
 
-// ---------------- HISTORY ----------------
+// Scientific Functions
+function scientific(type) {
+    let value = parseFloat(display.value);
+
+    if (isNaN(value)) return;
+
+    switch (type) {
+        case "sin":
+            display.value = Math.sin(value * Math.PI / 180).toFixed(6);
+            break;
+
+        case "cos":
+            display.value = Math.cos(value * Math.PI / 180).toFixed(6);
+            break;
+
+        case "tan":
+            display.value = Math.tan(value * Math.PI / 180).toFixed(6);
+            break;
+
+        case "sqrt":
+            display.value = Math.sqrt(value).toFixed(6);
+            break;
+
+        case "log":
+            display.value = Math.log10(value).toFixed(6);
+            break;
+
+        case "square":
+            display.value = Math.pow(value, 2);
+            break;
+    }
+
+    lastCalculation = `${type}(${value}) = ${display.value}`;
+
+    explanation.innerHTML =
+        `🧠 Scientific Function<br><br>${lastCalculation}`;
+}
+
+// History
+function saveCalculation() {
+    if (lastCalculation === "") return;
+
+    let history =
+        JSON.parse(localStorage.getItem("calculatorHistory")) || [];
+
+    history.unshift(lastCalculation);
+
+    localStorage.setItem(
+        "calculatorHistory",
+        JSON.stringify(history)
+    );
+
+    loadHistory();
+}
+
 function loadHistory() {
-  let historyList = document.getElementById("historyList");
-  let history = JSON.parse(localStorage.getItem("calculatorHistory")) || [];
+    let history =
+        JSON.parse(localStorage.getItem("calculatorHistory")) || [];
 
-  historyList.innerHTML = "";
+    historyList.innerHTML = "";
 
-  history.forEach(item => {
-    let div = document.createElement("div");
-    div.innerText = item;
-    historyList.appendChild(div);
-  });
+    history.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "history-item";
+        div.innerText = item;
+        historyList.appendChild(div);
+    });
 }
 
+function clearHistory() {
+    localStorage.removeItem("calculatorHistory");
+    loadHistory();
+}
+
+// Export History
+function exportHistory() {
+    let history =
+        JSON.parse(localStorage.getItem("calculatorHistory")) || [];
+
+    let content = history.join("\n");
+
+    let blob = new Blob([content], { type: "text/plain" });
+
+    let a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "calculator-history.txt";
+    a.click();
+}
+
+// Graph Plotter
+function drawGraph() {
+    const canvas = document.getElementById("graphCanvas");
+    const ctx = canvas.getContext("2d");
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const expression =
+        document.getElementById("graphInput").value;
+
+    ctx.beginPath();
+
+    for (let x = -10; x <= 10; x += 0.1) {
+        let y;
+
+        try {
+            y = eval(expression.replaceAll("x", `(${x})`));
+        } catch {
+            return;
+        }
+
+        let canvasX = (x + 10) * 35;
+        let canvasY = 200 - (y * 20);
+
+        if (x <= -10) {
+            ctx.moveTo(canvasX, canvasY);
+        } else {
+            ctx.lineTo(canvasX, canvasY);
+        }
+    }
+
+    ctx.stroke();
+}
+
+// Theme
+const themeToggle = document.getElementById("themeToggle");
+
+themeToggle?.addEventListener("click", () => {
+    document.body.classList.toggle("light-theme");
+});
+
+// Keyboard Support
+document.addEventListener("keydown", (e) => {
+
+    if ("0123456789+-*/.%".includes(e.key)) {
+        append(e.key);
+    }
+
+    if (e.key === "Enter") {
+        calculate();
+    }
+
+    if (e.key === "Backspace") {
+        backspace();
+    }
+
+    if (e.key === "Escape") {
+        clearDisplay();
+    }
+});
+
+// Load History on Start
 loadHistory();
 
-// ---------------- THEME ----------------
-document.addEventListener("DOMContentLoaded", () => {
-  const themeToggle = document.getElementById("themeToggle");
+console.log("JS is working");
+window.saveCalculation = saveCalculation;
+window.scientific = scientific;
+window.drawGraph = drawGraph;
+window.clearHistory = clearHistory;
 
-  if (localStorage.getItem("theme") === "dark") {
-    document.body.classList.add("dark");
-  }
-
-  if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-      document.body.classList.toggle("dark");
-
-      if (document.body.classList.contains("dark")) {
-        localStorage.setItem("theme", "dark");
-      } else {
-        localStorage.setItem("theme", "light");
-      }
-    });
-  }
-});
-function convertCurrency() {
-  let amount = document.getElementById("amount").value;
-  let from = document.getElementById("fromCurrency").value;
-  let to = document.getElementById("toCurrency").value;
-
-  let rates = {
-    INR: { USD: 0.012, EUR: 0.011 },
-    USD: { INR: 83, EUR: 0.92 },
-    EUR: { INR: 90, USD: 1.09 }
-  };
-
-  if (from === to) {
-    document.getElementById("result").innerText = amount;
-    return;
-  }
-
-  let result = amount * rates[from][to];
-
-  document.getElementById("result").innerText =
-    "Converted: " + result.toFixed(2);
-}
+console.log("Functions attached");
