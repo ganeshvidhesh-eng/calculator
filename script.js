@@ -195,3 +195,10 @@ window.drawGraph = drawGraph;
 window.clearHistory = clearHistory;
 
 console.log("Functions attached");
+window.addEventListener("load", () => {
+    const loader = document.getElementById("loader");
+
+    if (loader) {
+        loader.style.display = "none";
+    }
+});
