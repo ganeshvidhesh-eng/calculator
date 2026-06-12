@@ -202,3 +202,30 @@ window.addEventListener("load", () => {
         loader.style.display = "none";
     }
 });
+function convertCurrency() {
+    const amount = parseFloat(
+        document.getElementById("amount").value
+    );
+
+    const from =
+        document.getElementById("fromCurrency").value;
+
+    const to =
+        document.getElementById("toCurrency").value;
+
+    const rates = {
+        INR: 1,
+        USD: 83,
+        EUR: 90
+    };
+
+    const result =
+        (amount * rates[from]) / rates[to];
+
+    document.getElementById("result").innerText =
+        `${amount} ${from} = ${result.toFixed(2)} ${to}`;
+}
+
+window.convertCurrency = convertCurrency;
+window.convertCurrency = convertCurrency;
+console.log("convertCurrency attached");
